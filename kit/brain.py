@@ -182,7 +182,8 @@ class Brain:
         saved = self.store.save_protocol(proto, learned_from=evt["id"], taught_by=OWNER)
         pipe_path = pipegen.emit_pipe(saved)
         self.say(f"🧠 PROTOCOL DISTILLED — {saved['id']} '{saved['name']}'  [guild: Distiller]")
-        for n in review["notes"]:
+        notes = [f["message"] for f in review["findings"]] or [review["verdict"]]
+        for n in notes:
             self.say(f"     [guild: Safety Critic] {n}")
         self.say(f"   ⚙ compiled to RocketRide pipeline: {pipe_path}")
         self.say(f"   ▶ arm it:  approve {saved['id']}")
